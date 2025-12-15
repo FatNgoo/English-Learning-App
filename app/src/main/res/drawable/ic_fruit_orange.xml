@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Orange body -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M50,50 A38,38 0 1,1 50,50.01"/>
+    <!-- Leaf -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M50,12 Q58,8 62,12 Q58,18 52,15 Q50,14 50,12 Z"/>
+    <!-- Stem -->
+    <path
+        android:fillColor="#795548"
+        android:pathData="M48,15 L52,15 L51,8 L49,8 Z"/>
+    <!-- Texture dots -->
+    <path
+        android:fillColor="#F57C00"
+        android:pathData="M35,40 A2,2 0 1,1 35,40.01"/>
+    <path
+        android:fillColor="#F57C00"
+        android:pathData="M65,45 A2,2 0 1,1 65,45.01"/>
+    <path
+        android:fillColor="#F57C00"
+        android:pathData="M45,60 A2,2 0 1,1 45,60.01"/>
+    <path
+        android:fillColor="#F57C00"
+        android:pathData="M55,70 A2,2 0 1,1 55,70.01"/>
+    <path
+        android:fillColor="#F57C00"
+        android:pathData="M40,75 A2,2 0 1,1 40,75.01"/>
+    <!-- Shine -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.3"
+        android:pathData="M35,35 A8,10 0 1,1 35,35.01"/>
+</vector>

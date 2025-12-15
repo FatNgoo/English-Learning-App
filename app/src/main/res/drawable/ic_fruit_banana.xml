@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Banana body -->
+    <path
+        android:fillColor="#FFEB3B"
+        android:pathData="M20,70 Q10,50 25,30 Q40,15 60,20 Q80,25 85,45 Q88,65 75,80 Q60,90 40,85 Q25,82 20,70 Z"/>
+    <!-- Banana tip -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M75,80 Q80,85 78,90 Q75,88 75,80 Z"/>
+    <!-- Banana stem -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M25,30 Q20,25 22,20 Q28,22 25,30 Z"/>
+    <!-- Stripe -->
+    <path
+        android:fillColor="#FDD835"
+        android:pathData="M30,65 Q25,45 40,30 Q50,22 62,25"/>
+</vector>

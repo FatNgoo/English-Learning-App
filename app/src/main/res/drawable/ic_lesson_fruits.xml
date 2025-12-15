@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Apple -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M24,12 C14,12 8,22 8,32 C8,42 16,46 24,46 C32,46 40,42 40,32 C40,22 34,12 24,12 Z"/>
+    <!-- Leaf -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M24,12 Q28,6 34,4 Q30,10 26,12"/>
+    <!-- Stem -->
+    <path
+        android:fillColor="#795548"
+        android:pathData="M22,12 L26,12 L25,6 L23,6 Z"/>
+    <!-- Shine -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.4"
+        android:pathData="M16,22 A4,5 0 1,1 16,22.01"/>
+</vector>

@@ -1,0 +1,235 @@
+TASK 1: You are acting as a senior mobile database architect
+specialized in offline-first educational apps for children (age 4–10).
+
+PROJECT NAME: 4Kids
+
+================================
+1. DATABASE PURPOSE
+================================
+This SQLite database is the LOCAL SINGLE SOURCE OF TRUTH.
+
+It must:
+- Work fully offline
+- Be compatible with Android Room
+- Be easily portable to Flutter SQLite
+- Support progress tracking, content locking, and economy rules
+
+This database is NOT responsible for:
+- Authentication
+- Payments
+- Multiplayer
+- Online synchronization
+
+================================
+2. CORE GAME RULES (MANDATORY)
+================================
+- Learning is the ONLY way to gain Energy
+- Games ALWAYS consume Energy
+- Games NEVER grant Energy
+- Gold is cosmetic-only currency
+- Lessons unlock Games (Context Lock)
+- Progress must be trackable per skill
+
+================================
+3. FUNCTIONAL MODULES
+================================
+MODULE A — User Profile & Progress
+- Single child profile (local)
+- Tracks:
+  - Level
+  - XP
+  - Energy
+  - Gold
+  - Stars
+  - Last active time
+
+MODULE B — Academy (Learning Content)
+- Lesson categories (Food, Animals, Body, etc.)
+- Lessons
+- Activities per lesson:
+  - Flashcard
+  - Quiz
+  - Song
+  - Spelling
+  - Tracing
+  - Comic
+- Each activity:
+  - Grants XP
+  - Grants Energy
+  - Grants Stars (1–3)
+
+MODULE C — Game Zone
+- Games
+- Each game:
+  - Requires Energy
+  - Requires unlocked lesson
+  - Grants Gold
+  - Tracks best score
+
+MODULE D — Avatar & Cosmetics
+- Cosmetic items
+- Item categories
+- Purchase history
+- Equipped items
+
+================================
+4. YOUR TASKS (STRICT)
+================================
+DESIGN THE FOLLOWING:
+
+TASK 1 — ENTITY LIST
+- List all database tables
+- One-line description per table
+
+TASK 2 — SQL SCHEMA
+- Full CREATE TABLE statements
+- Proper primary keys
+- Foreign keys
+- Constraints where needed
+
+TASK 3 — ROOM MAPPING
+For EACH table provide:
+- @Entity definition (Kotlin)
+- @PrimaryKey
+- @ColumnInfo
+- Foreign key annotations if required
+
+TASK 4 — RELATIONSHIPS
+- Explain table relationships (1–1, 1–N, N–N)
+- Especially Lesson → Activity → Progress
+
+TASK 5 — SEED DATA FORMAT
+- Provide example JSON seed data for:
+  - lesson_categories
+  - lessons
+  - activities
+  - games
+  - avatar_items
+
+================================
+5. DESIGN CONSTRAINTS
+================================
+- Use snake_case for SQL
+- Use camelCase for Kotlin
+- IDs must be integers (auto-increment)
+- Avoid JSON columns inside SQLite
+- Prefer normalized tables
+- No soft deletes
+- No unnecessary indexes
+
+================================
+6. OUTPUT RULES
+================================
+- Clean technical language
+- No marketing tone
+- No UI code
+- No business logic code
+- Output must be documentation-ready
+- Sections must be clearly separated
+
+
+
+
+TASK 2: You are acting as a senior learning-experience architect
+specialized in gamified education apps for children (age 4–10).
+
+PROJECT NAME: 4Kids
+
+================================
+1. ACADEMY ROLE (NON-NEGOTIABLE)
+================================
+The Academy is the ONLY source of:
+- Energy
+- XP
+- Stars
+
+The Academy NEVER:
+- Consumes Energy
+- Grants Gold
+- Unlocks cosmetics
+
+Learning always precedes play.
+
+================================
+2. ACADEMY STRUCTURE
+================================
+The Academy contains multiple LEARNING MODULES.
+Each module:
+- Belongs to one Lesson
+- Has multiple Activities
+- Is age-adaptive (4–6 vs 7–10)
+
+Academy Modules:
+1. Saga Map (Flashcard + Quiz)
+2. Melody Studio (Song Fill-in-the-Blank)
+3. Word Workshop (Spelling Drag & Drop)
+4. Writing Dojo (Handwriting Tracing)
+5. Interactive Comics (Interactive Story)
+
+================================
+3. COMMON RULES FOR ALL MODULES
+================================
+Each Activity must define:
+- activity_type
+- difficulty_level (1–3)
+- max_stars (3)
+- energy_reward
+- xp_reward
+- retry_allowed (true/false)
+
+Star calculation:
+- 3 stars: perfect
+- 2 stars: minor mistakes
+- 1 star: completed with help
+
+================================
+4. YOUR TASKS (DO ALL)
+================================
+
+FOR EACH MODULE (1 → 5), DO:
+
+TASK A — LEARNING GOAL
+- Define what the child is learning
+- 2–3 bullet points only
+
+TASK B — ACTIVITY FLOW
+- Step-by-step user interaction flow
+- Use simple child actions (tap, drag, trace)
+
+TASK C — DATA REQUIREMENTS
+- What data must exist in SQLite
+- Reference tables by name
+- No SQL, only logical fields
+
+TASK D — STAR & ENERGY LOGIC
+- Conditions for earning 1–3 stars
+- Energy reward range (min–max)
+
+TASK E — FAILURE HANDLING
+- What happens if the child fails
+- Must be positive reinforcement
+- No penalties
+
+================================
+5. AGE ADAPTATION RULES
+================================
+Age 4–6:
+- No text instructions
+- Voice guidance
+- Slower pace
+- Larger hit areas
+
+Age 7–10:
+- Short text + voice
+- Faster pace
+- Light challenge
+
+================================
+6. OUTPUT RULES
+================================
+- Separate sections per module
+- Bullet points only
+- No UI code
+- No AI/AR mentions
+- No backend logic
+- Documentation-ready output

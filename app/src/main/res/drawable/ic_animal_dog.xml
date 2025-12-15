@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Dog face -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M50,25 C28,25 12,45 12,65 C12,85 28,95 50,95 C72,95 88,85 88,65 C88,45 72,25 50,25 Z"/>
+    <!-- Ears -->
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M15,45 Q5,25 20,15 Q30,20 25,45 Z"/>
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M85,45 Q95,25 80,15 Q70,20 75,45 Z"/>
+    <!-- Snout -->
+    <path
+        android:fillColor="#A1887F"
+        android:pathData="M50,55 C35,55 25,65 25,75 C25,85 35,90 50,90 C65,90 75,85 75,75 C75,65 65,55 50,55 Z"/>
+    <!-- Eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,48 A7,8 0 1,1 35,48.01"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,48 A7,8 0 1,1 65,48.01"/>
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M35,50 A4,4 0 1,1 35,50.01"/>
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M65,50 A4,4 0 1,1 65,50.01"/>
+    <!-- Nose -->
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M50,68 A8,6 0 1,1 50,68.01"/>
+    <!-- Tongue -->
+    <path
+        android:fillColor="#E91E63"
+        android:pathData="M50,78 Q45,90 50,95 Q55,90 50,78 Z"/>
+</vector>

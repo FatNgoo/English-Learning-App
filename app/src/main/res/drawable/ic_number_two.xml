@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Number 2 -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M30,35 Q30,20 50,20 Q70,20 70,35 Q70,50 50,55 L30,70 L70,70 L70,80 L25,80 L25,65 L50,50 Q60,45 60,35 Q60,30 50,30 Q40,30 40,35 L30,35 Z"/>
+    <!-- Circle background -->
+    <path
+        android:fillColor="#BBDEFB"
+        android:pathData="M50,50 A35,35 0 1,1 50,50.01"
+        android:fillAlpha="0.3"/>
+</vector>

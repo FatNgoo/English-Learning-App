@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Primary Colors (Cartoon/Pastel Theme) -->
+    <color name="primary_purple">#7C4DFF</color>
+    <color name="primary_blue">#448AFF</color>
+    <color name="primary_pink">#FF4081</color>
+    
+    <!-- Pastel Background -->
+    <color name="pastel_background">#FFF8E1</color>
+    <color name="pastel_light">#FFFDE7</color>
+    
+    <!-- Card Colors -->
+    <color name="academy_card_bg">#7C4DFF</color>
+    <color name="game_card_bg">#FF4081</color>
+    <color name="lesson_card_bg">#FFFFFF</color>
+    
+    <!-- Stats Colors -->
+    <color name="energy_color">#FFAB00</color>
+    <color name="xp_color">#7C4DFF</color>
+    <color name="gold_color">#FFD700</color>
+    
+    <!-- Star Colors -->
+    <color name="star_filled">#FFD700</color>
+    <color name="star_empty">#E0E0E0</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#37474F</color>
+    <color name="text_secondary">#78909C</color>
+    
+    <!-- Alpha Colors -->
+    <color name="white_alpha_80">#CCFFFFFF</color>
+    <color name="white_alpha_30">#4DFFFFFF</color>
+    <color name="white_alpha_20">#33FFFFFF</color>
+    
+    <!-- Button Colors -->
+    <color name="option_normal">#7C4DFF</color>
+    <color name="option_pressed">#651FFF</color>
+    <color name="option_correct">#4CAF50</color>
+    <color name="option_wrong">#F44336</color>
+    <color name="continue_normal">#4CAF50</color>
+    <color name="continue_pressed">#388E3C</color>
+    
+    <!-- Progress Colors -->
+    <color name="progress_bg">#E0E0E0</color>
+    <color name="progress_fill">#4CAF50</color>
+    
+    <!-- Feedback Colors -->
+    <color name="correct_green">#4CAF50</color>
+    <color name="wrong_red">#F44336</color>
+    
+    <!-- Overlay -->
+    <color name="overlay_background">#E67C4DFF</color>
+    
+    <!-- Locked State -->
+    <color name="locked_overlay">#80FFFFFF</color>
+</resources>
