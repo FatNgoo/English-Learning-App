@@ -1,24 +1,32 @@
 package com.edu.englishapp;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import com.edu.englishapp.data.DatabaseHelper;
-import com.edu.englishapp.model.UserStats;
-import com.edu.englishapp.ui.AcademyActivity;
+import com.edu.englishapp.ui.AcademyFragment;
+import com.edu.englishapp.ui.AvatarFragment;
+import com.edu.englishapp.ui.GameFragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
- * Main Activity - Home screen with Academy entrance.
+ * Main Activity with Bottom Navigation.
+ * Contains Academy, Game, and Avatar tabs.
  */
 public class MainActivity extends AppCompatActivity {
 
-    private TextView tvEnergy;
-    private TextView tvXP;
-    private DatabaseHelper dbHelper;
+    private BottomNavigationView bottomNavigationView;
+    private FragmentManager fragmentManager;
+
+    // Fragment instances
+    private AcademyFragment academyFragment;
+    private GameFragment gameFragment;
+    private AvatarFragment avatarFragment;
+    private Fragment activeFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,37 +34,69 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         // Initialize database
-        dbHelper = DatabaseHelper.getInstance(this);
+        DatabaseHelper.getInstance(this);
 
-        initViews();
-        setupClickListeners();
+        initFragments();
+        setupBottomNavigation();
     }
 
-    private void initViews() {
-        tvEnergy = findViewById(R.id.tvEnergy);
-        tvXP = findViewById(R.id.tvXP);
+    private void initFragments() {
+        fragmentManager = getSupportFragmentManager();
+
+        // Create fragment instances
+        academyFragment = new AcademyFragment();
+        gameFragment = new GameFragment();
+        avatarFragment = new AvatarFragment();
+
+        // Add all fragments, hide non-active ones
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+        transaction.add(R.id.fragmentContainer, avatarFragment, "avatar").hide(avatarFragment);
+        transaction.add(R.id.fragmentContainer, gameFragment, "game").hide(gameFragment);
+        transaction.add(R.id.fragmentContainer, academyFragment, "academy");
+        transaction.commit();
+
+        activeFragment = academyFragment;
     }
 
-    private void setupClickListeners() {
-        // Academy card click
-        CardView cardAcademy = findViewById(R.id.cardAcademy);
-        cardAcademy.setOnClickListener(v -> {
-            Intent intent = new Intent(this, AcademyActivity.class);
-            startActivity(intent);
+    private void setupBottomNavigation() {
+        bottomNavigationView = findViewById(R.id.bottomNavigation);
+
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+
+            if (itemId == R.id.nav_academy) {
+                switchFragment(academyFragment);
+                return true;
+            } else if (itemId == R.id.nav_games) {
+                switchFragment(gameFragment);
+                return true;
+            } else if (itemId == R.id.nav_avatar) {
+                switchFragment(avatarFragment);
+                return true;
+            }
+            return false;
         });
+
+        // Set default selection
+        bottomNavigationView.setSelectedItemId(R.id.nav_academy);
+    }
+
+    private void switchFragment(Fragment fragment) {
+        if (fragment != activeFragment) {
+            fragmentManager.beginTransaction()
+                    .hide(activeFragment)
+                    .show(fragment)
+                    .commit();
+            activeFragment = fragment;
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        updateStats();
-    }
-
-    private void updateStats() {
-        UserStats stats = dbHelper.getUserStats();
-        if (stats != null) {
-            tvEnergy.setText(String.valueOf(stats.getEnergy()));
-            tvXP.setText(stats.getXp() + " XP");
+        // Refresh academy fragment data when returning
+        if (academyFragment != null && academyFragment.isVisible()) {
+            academyFragment.refreshData();
         }
     }
 }

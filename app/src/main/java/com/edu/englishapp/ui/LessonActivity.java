@@ -77,7 +77,7 @@ public class LessonActivity extends AppCompatActivity {
         setupClickListeners();
 
         // Get lesson ID from intent
-        int lessonId = getIntent().getIntExtra(AcademyActivity.EXTRA_LESSON_ID, 1);
+        int lessonId = getIntent().getIntExtra(AcademyFragment.EXTRA_LESSON_ID, 1);
         viewModel.initLesson(lessonId);
     }
 

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal">
+
+    <!-- Path Connector (top) - hidden for first item -->
+    <View
+        android:id="@+id/viewPathTop"
+        android:layout_width="8dp"
+        android:layout_height="24dp"
+        android:background="@drawable/bg_path_connector" />
+
+    <!-- Lesson Card Container (for alignment) -->
+    <FrameLayout
+        android:id="@+id/cardContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <!-- Lesson Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardLesson"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@color/card_unlocked">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="16dp">
+
+                <!-- Lesson Number Badge -->
+                <TextView
+                    android:id="@+id/tvLessonNumber"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:text="1"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary_purple"
+                    android:background="@drawable/bg_stat_pill"
+                    android:gravity="center" />
+
+                <!-- Lesson Icon -->
+                <ImageView
+                    android:id="@+id/ivLessonIcon"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="8dp"
+                    android:src="@drawable/ic_lesson_animals"
+                    tools:ignore="ContentDescription" />
+
+                <!-- Lesson Title -->
+                <TextView
+                    android:id="@+id/tvLessonTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Animals"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center" />
+
+                <!-- Stars Container -->
+                <LinearLayout
+                    android:id="@+id/llStars"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvStar1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⭐"
+                        android:textSize="18sp"
+                        android:alpha="0.3" />
+
+                    <TextView
+                        android:id="@+id/tvStar2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⭐"
+                        android:textSize="18sp"
+                        android:alpha="0.3"
+                        android:layout_marginStart="2dp" />
+
+                    <TextView
+                        android:id="@+id/tvStar3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⭐"
+                        android:textSize="18sp"
+                        android:alpha="0.3"
+                        android:layout_marginStart="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Lock Overlay (for locked lessons) -->
+        <FrameLayout
+            android:id="@+id/viewLockOverlay"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:background="@drawable/bg_lock_overlay"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvLockIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="🔒"
+                android:textSize="48sp" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <!-- Path Connector (bottom) - hidden for last item -->
+    <View
+        android:id="@+id/viewPathBottom"
+        android:layout_width="8dp"
+        android:layout_height="24dp"
+        android:background="@drawable/bg_path_connector" />
+
+</LinearLayout>

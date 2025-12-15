@@ -56,4 +56,18 @@
     
     <!-- Locked State -->
     <color name="locked_overlay">#80FFFFFF</color>
+    
+    <!-- Bottom Navigation Colors -->
+    <color name="nav_active">#7C4DFF</color>
+    <color name="nav_inactive">#9E9E9E</color>
+    
+    <!-- Saga Map Card Colors -->
+    <color name="card_unlocked">#7C4DFF</color>
+    <color name="card_locked">#BDBDBD</color>
+    <color name="path_connector_color">#FFD54F</color>
+    <color name="lock_overlay_color">#B0FFFFFF</color>
+    
+    <!-- Tab Colors -->
+    <color name="game_zone_color">#FF4081</color>
+    <color name="avatar_studio_color">#00BCD4</color>
 </resources>

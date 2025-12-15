@@ -22,12 +22,6 @@
             </intent-filter>
         </activity>
         
-        <!-- Academy Activity - Lesson Selection -->
-        <activity
-            android:name=".ui.AcademyActivity"
-            android:exported="false"
-            android:label="Academy" />
-        
         <!-- Lesson Activity - Learning Activity -->
         <activity
             android:name=".ui.LessonActivity"

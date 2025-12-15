@@ -132,9 +132,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             insertProgress(db, i, 0, 0);
         }
 
-        // Seed user stats (start with 0 energy, 0 XP)
+        // Seed user stats (start with 10 energy, 0 XP as per requirement)
         ContentValues statsValues = new ContentValues();
-        statsValues.put(COL_STATS_ENERGY, 0);
+        statsValues.put(COL_STATS_ENERGY, 10);
         statsValues.put(COL_STATS_XP, 0);
         db.insert(TABLE_USER_STATS, null, statsValues);
 
