@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="40dp"
+    android:viewportWidth="60"
+    android:viewportHeight="40">
+    <!-- Cute cloud shape -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M48,20c0,-6.6 -5.4,-12 -12,-12c-4.7,0 -8.8,2.7 -10.8,6.7C24.4,14.3 23.3,14 22,14c-4.4,0 -8,3.6 -8,8c0,0.4 0,0.7 0.1,1.1C10.2,23.6 8,26.3 8,30c0,4.4 3.6,8 8,8h32c4.4,0 8,-3.6 8,-8C56,25.1 52.5,21 48,20z" />
+</vector>

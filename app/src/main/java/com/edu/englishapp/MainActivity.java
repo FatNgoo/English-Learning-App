@@ -11,11 +11,12 @@ import com.edu.englishapp.data.DatabaseHelper;
 import com.edu.englishapp.ui.AcademyFragment;
 import com.edu.englishapp.ui.AvatarFragment;
 import com.edu.englishapp.ui.GameFragment;
+import com.edu.englishapp.ui.SagaMapFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
  * Main Activity with Bottom Navigation.
- * Contains Academy, Game, and Avatar tabs.
+ * Contains Academy, Saga Map, Game, and Avatar tabs.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -24,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
 
     // Fragment instances
     private AcademyFragment academyFragment;
+    private SagaMapFragment sagaMapFragment;
     private GameFragment gameFragment;
     private AvatarFragment avatarFragment;
     private Fragment activeFragment;
@@ -45,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Create fragment instances
         academyFragment = new AcademyFragment();
+        sagaMapFragment = new SagaMapFragment();
         gameFragment = new GameFragment();
         avatarFragment = new AvatarFragment();
 
@@ -52,6 +55,7 @@ public class MainActivity extends AppCompatActivity {
         FragmentTransaction transaction = fragmentManager.beginTransaction();
         transaction.add(R.id.fragmentContainer, avatarFragment, "avatar").hide(avatarFragment);
         transaction.add(R.id.fragmentContainer, gameFragment, "game").hide(gameFragment);
+        transaction.add(R.id.fragmentContainer, sagaMapFragment, "saga_map").hide(sagaMapFragment);
         transaction.add(R.id.fragmentContainer, academyFragment, "academy");
         transaction.commit();
 
@@ -66,6 +70,9 @@ public class MainActivity extends AppCompatActivity {
 
             if (itemId == R.id.nav_academy) {
                 switchFragment(academyFragment);
+                return true;
+            } else if (itemId == R.id.nav_saga_map) {
+                switchFragment(sagaMapFragment);
                 return true;
             } else if (itemId == R.id.nav_games) {
                 switchFragment(gameFragment);
@@ -94,9 +101,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh academy fragment data when returning
+        // Refresh data when returning
         if (academyFragment != null && academyFragment.isVisible()) {
             academyFragment.refreshData();
+        }
+        if (sagaMapFragment != null && sagaMapFragment.isVisible()) {
+            sagaMapFragment.refreshData();
         }
     }
 }

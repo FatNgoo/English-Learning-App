@@ -7,6 +7,11 @@
         android:title="Academy" />
 
     <item
+        android:id="@+id/nav_saga_map"
+        android:icon="@drawable/ic_nav_saga_map"
+        android:title="Saga Map" />
+
+    <item
         android:id="@+id/nav_games"
         android:icon="@drawable/ic_nav_games"
         android:title="Games" />

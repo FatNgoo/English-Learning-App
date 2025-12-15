@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.edu.englishapp.R;
-import com.edu.englishapp.adapter.SagaLessonAdapter;
+import com.edu.englishapp.adapter.LessonAdapter;
 import com.edu.englishapp.data.DatabaseHelper;
 import com.edu.englishapp.model.Lesson;
 import com.edu.englishapp.model.UserStats;
@@ -23,14 +23,14 @@ import com.edu.englishapp.model.UserStats;
 import java.util.List;
 
 /**
- * Academy Fragment - Saga Map style lesson list.
+ * Academy Fragment - Modern kid-friendly lesson list.
  */
-public class AcademyFragment extends Fragment implements SagaLessonAdapter.OnLessonClickListener {
+public class AcademyFragment extends Fragment implements LessonAdapter.OnLessonClickListener {
 
     private RecyclerView rvLessons;
     private TextView tvEnergy;
     private TextView tvXP;
-    private SagaLessonAdapter adapter;
+    private LessonAdapter adapter;
     private DatabaseHelper dbHelper;
 
     public static final String EXTRA_LESSON_ID = "lesson_id";
@@ -69,11 +69,11 @@ public class AcademyFragment extends Fragment implements SagaLessonAdapter.OnLes
     }
 
     private void setupRecyclerView() {
-        // Vertical layout for Saga Map style
+        // Vertical list layout
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         rvLessons.setLayoutManager(layoutManager);
 
-        adapter = new SagaLessonAdapter(requireContext(), this);
+        adapter = new LessonAdapter(requireContext(), this);
         rvLessons.setAdapter(adapter);
     }
 

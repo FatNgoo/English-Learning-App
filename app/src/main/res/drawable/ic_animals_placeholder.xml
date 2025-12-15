@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Cute animal placeholder - simple cat face -->
+    <path
+        android:fillColor="@color/text_primary"
+        android:pathData="M24,8c-8.8,0 -16,7.2 -16,16s7.2,16 16,16 16,-7.2 16,-16S32.8,8 24,8z" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M18,22m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M30,22m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <!-- Nose -->
+    <path
+        android:fillColor="@color/pastel_pink"
+        android:pathData="M24,28 L22,31 L26,31 Z" />
+    <!-- Ears -->
+    <path
+        android:fillColor="@color/text_primary"
+        android:pathData="M12,12 L8,4 L16,10 Z" />
+    <path
+        android:fillColor="@color/text_primary"
+        android:pathData="M36,12 L40,4 L32,10 Z" />
+</vector>
